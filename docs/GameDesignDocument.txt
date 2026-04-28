@@ -1,0 +1,174 @@
+Game Design Document
+(CS452)
+
+Throne of Decay
+
+Version: 1.1
+Date: 12/09/2025
+
+Group Name: Group 16
+Ali Raza Mirza
+Muhammad Husnain Ali Khattak
+
+Course: Computer Graphics (CS452)
+Instructor: Murtaza Taj
+TA: Omer Kamran
+University: Lahore University of Management Sciences (LUMS)
+
+Contents
+1 Game Concept
+1.1 Game Overview
+1.2 Genre
+1.3 Target Audience
+1.4 Definitions, Acronyms and Abbreviations
+2 Technical Requirements
+2.1 Platform(s)
+2.2 Engine and Tools
+2.3 Performance Requirements
+3 Game Mechanics
+3.1 Core Gameplay Mechanics
+3.2 Game Progression
+3.3 Winning and Losing Conditions
+3.4 Gameplay Flow
+4 Story and Narrative
+4.1 Game World
+4.2 Characters
+4.3 Storyline
+4.4 Dialogues and Cutscenes
+5 Visual Style and Art Direction
+5.1 Art Style
+5.2 Character and Environment Design
+5.3 Concept Art
+6 Game Levels and Environments
+6.1 Level Design
+6.2 Interactive Elements
+6.3 Progression and Difficulty Curve
+7 Audio and Music
+7.1 Sound Effects
+7.2 Music
+8 User Interface (UI)
+8.1 Menus
+8.2 HUD (Heads-Up Display)
+9 Appendix
+9.1 Concept Art and Visual References
+9.2 Technical Specifications
+
+1 Game Concept
+
+1.1 Game Overview
+Throne of Decay is a short, soulslike third-person action experience. The player spawns in a bleak wasteland, fights through basic enemies, and transitions into a boss arena for a single decisive fight. The focus is on tight melee combat with stamina management, dodges, blocks, and a reactive boss.
+
+1.2 Genre
+Action / Soulslike / Boss Rush
+
+1.3 Target Audience
+Players 16+ who enjoy skill-based melee combat and boss encounters.
+
+1.4 Definitions, Acronyms and Abbreviations
+Soulslike: Action games inspired by FromSoftware’s design (stamina management, punishing combat, deliberate dodge/block windows).
+HUD: Heads-Up Display.
+NPC: Non-Player Character.
+
+2 Technical Requirements
+
+2.1 Platform(s)
+PC (Windows).
+
+2.2 Engine and Tools
+Engine: Unity (built-in render pipeline with Cinemachine).
+Tools: Blender for assets; in-engine UI for menus and HUD.
+
+2.3 Performance Requirements
+Target: 1080p @ 60 FPS on mid-range PC.
+Minimum: 8 GB RAM, ~512 MB VRAM, moderate storage footprint (TBD based on assets).
+
+3 Game Mechanics
+
+3.1 Core Gameplay Mechanics
+- Third-person movement with sprint, jump, camera aim (mouse sensitivity configurable).
+- Stamina system gating sprinting, attacks, blocks, dodges.
+- Melee combat with light combo chains (up to 3) and timed hit detection.
+- Dodge with blink-style displacement and brief intangibility (player).
+- Block that consumes stamina instead of health when timed.
+- Healing consumables with limited charges.
+- Enemy AI with melee combos, block, and occasional dodge; boss with light/heavy chains and HP-phase reactions.
+
+3.2 Game Progression
+Start in the “game” scene (SampleScene), clear all enemies, then transition to a dedicated boss scene. Defeat the boss to complete the run.
+
+3.3 Winning and Losing Conditions
+Win: Defeat the boss.
+Lose: Player health reaches zero (returns to main menu).
+
+3.4 Gameplay Flow
+- Spawn into the wasteland hub with basic enemies.
+- Engage mobs to learn timing; conserve stamina for dodges/blocks.
+- When all enemies are dead, automatically load the boss scene.
+- Fight the boss in a contained arena; survive light/heavy chains and phase reactions.
+- On death, return to main menu; on victory, run ends (future: victory screen).
+
+4 Story and Narrative
+
+4.1 Game World
+A desolate graveyard-adjacent wasteland at dusk. Ruins and barren ground set a bleak tone leading to the graveyard boss arena.
+
+4.2 Characters
+Protagonist: Nameless fighter awakened with only combat instincts and a will to survive.
+Antagonist: Gorekhann, sentinel of the graveyard, tasked with denying passage to any intruder.
+
+4.3 Storyline
+After death comes awakening in a hostile land. The only path forward is through foes and the graveyard sentinel guarding the throne of decay.
+
+4.4 Dialogues and Cutscenes
+No dialogue. A brief intro cut-in/anim to present the boss entering the arena (animation-driven).
+
+5 Visual Style and Art Direction
+
+5.1 Art Style
+Grounded, slightly gritty realistic look using existing asset packs (nature kits, medieval weapons, skybox). Muted palette with cold dusk lighting.
+
+5.2 Character and Environment Design
+Player: Armored fighter silhouette; readable animation states (idle/run/attack/dodge/block).
+Enemies: Humanoid melee foes with clear attack tells.
+Boss: Large armored sentinel with imposing stance and sweeping attacks.
+Environment: Barren ground, sparse props, dusk sky.
+
+5.3 Concept Art
+Not included; visual direction references existing packs and FromSoftware-inspired silhouettes.
+
+6 Game Levels and Environments
+
+6.1 Level Design
+- Main Field (SampleScene): Open wasteland with scattered enemies; path leads toward boss transition trigger (auto-load on enemy clear).
+- Boss Arena: Flat, contained space for clean readability of boss attacks; minimal obstacles.
+
+6.2 Interactive Elements
+Enemies (fight), potential pickups/consumables (future), and a transition trigger handled by enemy-count check.
+
+6.3 Progression and Difficulty Curve
+Linear: early mobs are easier; boss is the difficulty spike with heavier damage and multi-hit chains.
+
+7 Audio and Music
+
+7.1 Sound Effects
+Footsteps, sword swings, impacts, block clangs, dodge whoosh, heal FX, hit confirmation on enemies/boss.
+
+7.2 Music
+Looping ambient/menu track; in-game exploration track; heightened boss track. Volume controlled by the options slider (applies to tagged/assigned music AudioSources).
+
+8 User Interface (UI)
+
+8.1 Menus
+Main Menu with Start, Options (music volume, mouse sensitivity), Quit. ESC in-game returns to main menu.
+
+8.2 HUD (Heads-Up Display)
+Player: Health bar, stamina bar, heal charges. Enemies: floating health bars above each enemy; boss HUD bar on screen during boss fight.
+
+9 Appendix
+
+9.1 Concept Art and Visual References
+Not included; relies on shipped asset packs for style reference.
+
+9.2 Technical Specifications
+Scenes: MainMenu, SampleScene (gameplay), Boss scene.
+Core Scripts: ThirdPersonController, PlayerCombat, PlayerHealth, Stamina (+ UI), EnemyAI/EnemyHealth/EnemyHealthBar, BossAI/BossHealth/BossHealthUI, GameSettings (options), MainMenu (menus), PauseOnEscape (ESC to menu), EnemiesToBossLoader (transition). Assets: mixed environment/skybox/medieval weapon packs. Music: user-provided clip (assign/tagged as Music for volume control).
